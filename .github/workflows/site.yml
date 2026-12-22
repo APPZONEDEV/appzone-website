@@ -1,0 +1,33 @@
+name: Build and publish the site
+on:
+  push:
+    branches: [main]
+    paths: ['tools/**', 'style.css', '.github/workflows/site.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: site
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --break-system-packages pillow lxml
+      - run: python3 tools/build.py
+      - name: Link preview image
+        run: google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=1200,630 --virtual-time-budget=8000 --screenshot=img/share.png "file://$PWD/index.html"
+      - name: Keep the built pages in the repository
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || (git commit -m 'Build site' && git push)
+      - run: mkdir _site && cp -r index.html 404.html robots.txt sitemap.xml style.css img apps privacy-policy terms-of-use _site/
+      - uses: actions/upload-pages-artifact@v3
+      - id: pages
+        uses: actions/deploy-pages@v4
