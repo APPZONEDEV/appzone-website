@@ -1,0 +1,18 @@
+:root{color-scheme:light;--ink:#1d1d1f;--mute:#6e6e73;--soft:#f5f5f7;--line:#dcdce0;--link:#0057ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 Geist,-apple-system,system-ui,sans-serif;letter-spacing:-.011em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600;line-height:1.06;letter-spacing:-.042em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.2vw,56px)}
+p{margin:0;text-wrap:balance}a{color:inherit}
+.w{max-width:1160px;margin:0 auto;padding-inline:clamp(20px,4vw,40px)}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.top{position:sticky;top:0;z-index:9;background:rgba(245,245,247,.86);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.top .w{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:600;font-size:19px;letter-spacing:-.04em;text-decoration:none;min-height:44px}.logo svg{width:23px}
+.top nav{display:flex}.top nav a{padding:11px clamp(9px,1.4vw,16px);text-decoration:none;font-size:15px;color:#48484d}.top nav a:hover{color:#000}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 18px;border-radius:22px;background:var(--ink);color:#fff;font-weight:500;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .2s}.pill:hover{background:#000}.pill svg{width:17px;margin-left:-3px}
+footer{padding:30px 0 44px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}footer p{max-width:60ch}
+footer nav{display:flex;flex-wrap:wrap;gap:0 24px}footer nav a{text-decoration:none;padding:10px 0;margin-top:-10px}footer nav a:hover{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
