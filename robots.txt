@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.appzonedev.com/sitemap.xml
